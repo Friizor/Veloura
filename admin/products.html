@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — VELOURA Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="dashboard.html" class="sidebar-logo">VELOURA</a>
+                <span class="sidebar-role">Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <span class="nav-section-label">Main</span>
+                <a href="dashboard.html" class="sidebar-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="products.html" class="sidebar-link active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                        <line x1="7" y1="7" x2="7.01" y2="7" />
+                    </svg>
+                    Products
+                    <span class="tab-count" id="sb-product-count">—</span>
+                </a>
+                <a href="orders.html" class="sidebar-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    Orders
+                    <span class="tab-count" id="sb-order-count">—</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="sidebar-link" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    View Store
+                </a>
+                <button class="sidebar-link logout" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <div class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="hamburger" id="hamburger"
+                        aria-label="Menu"><span></span><span></span><span></span></button>
+                    <span class="page-title">Products</span>
+                </div>
+                <div class="header-right">
+                    <span id="productCountLabel" style="font-size:13px;color:var(--text-secondary);"></span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="content-header">
+                    <div class="content-header-text">
+                        <h1>Product Management</h1>
+                        <p>Add, edit, and manage your jewelry catalog.</p>
+                    </div>
+                    <div class="content-header-actions">
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            Add Product
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FILTERS & SEARCH -->
+                <div class="panel" style="margin-bottom:24px;">
+                    <div class="panel-body" style="padding:16px 24px;">
+                        <div class="toolbar">
+                            <div class="search-wrap">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.35-4.35" />
+                                </svg>
+                                <input type="text" class="search-input" id="productSearch"
+                                    placeholder="Search by product name…" />
+                            </div>
+                            <select class="select-filter" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                            <button class="btn btn-outline btn-sm" id="clearFiltersBtn">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS TABLE -->
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th width="56">Image</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th width="130">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsBody">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- PRODUCT FORM MODAL -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="productModalTitle">Add Product</div>
+                <button class="modal-close" onclick="closeModal('productModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm" novalidate>
+                    <input type="hidden" id="editProductId" />
+                    <div class="form-row">
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label class="form-label" for="pName">Product Name <span class="required">*</span></label>
+                            <input type="text" id="pName" class="form-control"
+                                placeholder="e.g. Luna Pendant Necklace" />
+                            <div class="form-error" id="pNameErr">Name is required.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pDesc">Description</label>
+                        <textarea id="pDesc" class="form-control" placeholder="Brief product description…"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="pPrice">Price (USD) <span class="required">*</span></label>
+                            <input type="number" id="pPrice" class="form-control" placeholder="0.00" min="0.01"
+                                step="0.01" />
+                            <div class="form-error" id="pPriceErr">Enter a valid price > 0.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="pStock">Stock Quantity <span
+                                    class="required">*</span></label>
+                            <input type="number" id="pStock" class="form-control" placeholder="0" min="0" step="1" />
+                            <div class="form-error" id="pStockErr">Stock must be ≥ 0.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pStatus">Status <span class="required">*</span></label>
+                        <select id="pStatus" class="form-control">
+                            <option value="">Select status…</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        <div class="form-error" id="pStatusErr">Please select a status.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pImage">Image URL</label>
+                        <input type="url" id="pImage" class="form-control" placeholder="https://…" />
+                        <div class="form-hint">Paste an image URL (Unsplash, CDN, etc.)</div>
+                        <!-- Preview -->
+                        <div id="imgPreviewWrap" style="margin-top:10px;display:none;">
+                            <img id="imgPreview" src="" alt="Preview"
+                                style="width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('productModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveProductBtn">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal confirm-modal">
+            <div class="modal-body">
+                <div class="confirm-icon danger" id="confirmIconWrap">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                        <path d="M10 11v6" />
+                        <path d="M14 11v6" />
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                </div>
+                <div class="confirm-title" id="confirmTitle">Delete Product?</div>
+                <div class="confirm-desc" id="confirmDesc">This action cannot be undone.</div>
+            </div>
+            <div class="modal-footer" style="justify-content:center;gap:12px;">
+                <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+                <button class="btn btn-danger" id="confirmOk">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        requireAuth();
+        initSidebar();
+        initDropdowns();
+        bindConfirmModal();
+
+        let currentSearch = '';
+        let currentStatusFilter = '';
+
+        function updateSidebarCounts() {
+            document.getElementById('sb-product-count').textContent = getProducts().length;
+            document.getElementById('sb-order-count').textContent = getOrders().length;
+        }
+
+        function renderProducts() {
+            let list = getProducts();
+            if (currentSearch) {
+                const q = currentSearch.toLowerCase();
+                list = list.filter(p => p.name.toLowerCase().includes(q));
+            }
+            if (currentStatusFilter) {
+                list = list.filter(p => p.status === currentStatusFilter);
+            }
+
+            document.getElementById('productCountLabel').textContent = `${list.length} product${list.length !== 1 ? 's' : ''}`;
+
+            const tbody = document.getElementById('productsBody');
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="7"><div class="table-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+        <p>No products found.</p>
+      </div></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(p => {
+                const img = p.image_url
+                    ? `<img src="${p.image_url}" class="product-thumb" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="product-thumb-placeholder" style="display:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`
+                    : `<div class="product-thumb-placeholder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`;
+                const stockClass = p.stock_quantity === 0 ? 'color:var(--danger);font-weight:600;' : '';
+                return `<tr>
+        <td><div style="display:flex;">${img}</div></td>
+        <td><div style="font-weight:500;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${p.id}</div></td>
+        <td style="font-weight:600;">${fmtMoney(p.price)}</td>
+        <td style="${stockClass}">${p.stock_quantity}${p.stock_quantity === 0 ? ' <span style="font-size:10px;font-weight:400;">(out)</span>' : ''}</td>
+        <td>${statusBadge(p.status)}</td>
+        <td class="td-muted">${fmtDate(p.created_at)}</td>
+        <td>
+          <div class="action-group">
+            <button class="btn btn-outline btn-xs" onclick="openEditProduct('${p.id}')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+            <button class="btn btn-danger-outline btn-xs" onclick="confirmDeleteProduct('${p.id}', '${p.name.replace(/'/g, "\\'")}')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>`;
+            }).join('');
+            updateSidebarCounts();
+        }
+
+        // ---- ADD / EDIT ----
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+            document.getElementById('productModalTitle').textContent = 'Add Product';
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productForm').reset();
+            clearErrors();
+            updateImgPreview('');
+            openModal('productModal');
+        });
+
+        function openEditProduct(id) {
+            const p = getProduct(id);
+            if (!p) return;
+            document.getElementById('productModalTitle').textContent = 'Edit Product';
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pDesc').value = p.description || '';
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pStock').value = p.stock_quantity;
+            document.getElementById('pStatus').value = p.status;
+            document.getElementById('pImage').value = p.image_url || '';
+            clearErrors();
+            updateImgPreview(p.image_url || '');
+            openModal('productModal');
+        }
+
+        function updateImgPreview(url) {
+            const wrap = document.getElementById('imgPreviewWrap');
+            const img = document.getElementById('imgPreview');
+            if (url) { img.src = url; wrap.style.display = 'block'; }
+            else { wrap.style.display = 'none'; img.src = ''; }
+        }
+        document.getElementById('pImage').addEventListener('input', e => updateImgPreview(e.target.value.trim()));
+
+        function clearErrors() {
+            document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+        }
+
+        function validateForm() {
+            clearErrors();
+            let valid = true;
+            const name = document.getElementById('pName').value.trim();
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const stock = parseInt(document.getElementById('pStock').value);
+            const status = document.getElementById('pStatus').value;
+            if (!name) { showE('pName', 'pNameErr'); valid = false; }
+            if (isNaN(price) || price <= 0) { showE('pPrice', 'pPriceErr'); valid = false; }
+            if (isNaN(stock) || stock < 0) { showE('pStock', 'pStockErr'); valid = false; }
+            if (!status) { showE('pStatus', 'pStatusErr'); valid = false; }
+            return valid;
+        }
+        function showE(fieldId, errId) {
+            document.getElementById(fieldId).classList.add('error');
+            document.getElementById(errId).classList.add('show');
+        }
+
+        document.getElementById('saveProductBtn').addEventListener('click', () => {
+            if (!validateForm()) return;
+            const id = document.getElementById('editProductId').value;
+            const data = {
+                name: document.getElementById('pName').value.trim(),
+                description: document.getElementById('pDesc').value.trim(),
+                price: parseFloat(document.getElementById('pPrice').value),
+                stock_quantity: parseInt(document.getElementById('pStock').value),
+                status: document.getElementById('pStatus').value,
+                image_url: document.getElementById('pImage').value.trim(),
+            };
+            if (id) {
+                updateProduct(id, data);
+                showToast('Product updated successfully.', 'success');
+            } else {
+                createProduct(data);
+                showToast('Product added successfully.', 'success');
+            }
+            closeModal('productModal');
+            renderProducts();
+        });
+
+        // ---- DELETE ----
+        function confirmDeleteProduct(id, name) {
+            showConfirm('Delete Product?', `"${name}" will be permanently removed. This cannot be undone.`, () => {
+                deleteProduct(id);
+                showToast('Product deleted.', 'success');
+                renderProducts();
+            });
+        }
+
+        // ---- SEARCH & FILTER ----
+        document.getElementById('productSearch').addEventListener('input', e => {
+            currentSearch = e.target.value.trim();
+            renderProducts();
+        });
+        document.getElementById('statusFilter').addEventListener('change', e => {
+            currentStatusFilter = e.target.value;
+            renderProducts();
+        });
+        document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+            document.getElementById('productSearch').value = '';
+            document.getElementById('statusFilter').value = '';
+            currentSearch = ''; currentStatusFilter = '';
+            renderProducts();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', adminLogout);
+        document.getElementById('productModal').addEventListener('click', e => { if (e.target.id === 'productModal') closeModal('productModal'); });
+
+        renderProducts();
+    </script>
+</body>
+
+</html>

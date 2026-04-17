@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VELOURA — Timeless Elegance, Everyday Luxury</title>
+    <meta name="description"
+        content="Veloura curates elegant, minimal jewelry and accessories for modern women. Discover timeless necklaces, bracelets, rings, earrings and more — in gold, silver, and beyond." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar" id="announcementBar">
+        <p>Free shipping on orders over $75 &nbsp;·&nbsp; New arrivals every Friday &nbsp;·&nbsp; <a
+                href="shop.html">Shop Now</a></p>
+        <button class="announcement-close" id="closeAnnouncement" aria-label="Close">✕</button>
+    </div>
+
+    <!-- NAV -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-left">
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="shop.html#collections" class="nav-link">Collections</a>
+            </div>
+            <a href="index.html" class="logo">VELOURA</a>
+            <div class="nav-right">
+                <a href="#about" class="nav-link">About</a>
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </button>
+                <button class="nav-icon-btn" id="cartBtn" aria-label="Cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="shop.html" class="mobile-nav-link">Shop</a>
+            <a href="shop.html#collections" class="mobile-nav-link">Collections</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+        </nav>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-inner">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for pieces…"
+                autocomplete="off" />
+            <button class="search-close" id="searchClose">✕</button>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3 class="cart-drawer-title">Your Bag</h3>
+            <button class="cart-drawer-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-drawer-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <p>Your bag is empty</p>
+                <a href="shop.html" class="btn btn-outline btn-sm">Start Shopping</a>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+        </div>
+        <div class="cart-drawer-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <a href="#" class="btn btn-primary btn-full">Checkout</a>
+            <p class="cart-note">Free shipping on orders over $75</p>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1600&q=80&auto=format&fit=crop"
+                    alt="Elegant gold jewelry on marble" class="hero-img" loading="eager" />
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content container">
+                <p class="hero-eyebrow">New Collection 2026</p>
+                <h1 class="hero-heading">Timeless Elegance,<br><em>Everyday Luxury</em></h1>
+                <p class="hero-sub">Discover minimal jewelry designed for modern women.</p>
+                <div class="hero-actions">
+                    <a href="shop.html" class="btn btn-primary">Shop Collection</a>
+                    <a href="#featured" class="btn btn-ghost">View Lookbook</a>
+                </div>
+            </div>
+            <div class="hero-scroll-hint">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee-wrap">
+            <div class="marquee-track">
+                <span>Minimal Jewelry &nbsp;·&nbsp;</span>
+                <span>Gold &amp; Silver &nbsp;·&nbsp;</span>
+                <span>Ethically Made &nbsp;·&nbsp;</span>
+                <span>Free Shipping $75+ &nbsp;·&nbsp;</span>
+                <span>New Arrivals Weekly &nbsp;·&nbsp;</span>
+                <span>Rings · Necklaces · Earrings &nbsp;·&nbsp;</span>
+                <span>Bracelets &amp; Bangles &nbsp;·&nbsp;</span>
+                <span>Ethically Made &nbsp;·&nbsp;</span>
+                <span>Free Shipping $75+ &nbsp;·&nbsp;</span>
+                <span>New Arrivals Weekly &nbsp;·&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section featured" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Curated For You</p>
+                    <h2 class="section-title">Featured Pieces</h2>
+                </div>
+                <div class="product-grid" id="featuredGrid">
+                    <!-- Injected by JS -->
+                </div>
+                <div class="section-footer">
+                    <a href="shop.html" class="btn btn-outline">View All Pieces</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section categories">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">Browse By</p>
+                    <h2 class="section-title">Our Collections</h2>
+                </div>
+                <div class="categories-grid">
+                    <a href="shop.html?cat=necklaces" class="category-card" id="cat-necklaces">
+                        <div class="category-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600&q=80&auto=format&fit=crop"
+                                alt="Necklaces Collection" loading="lazy" />
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-label">
+                            <span>Necklaces</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </a>
+                    <a href="shop.html?cat=bracelets" class="category-card" id="cat-bracelets">
+                        <div class="category-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1573408301185-9519f94815fc?w=600&q=80&auto=format&fit=crop"
+                                alt="Bracelets Collection" loading="lazy" />
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-label">
+                            <span>Bracelets</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </a>
+                    <a href="shop.html?cat=rings" class="category-card" id="cat-rings">
+                        <div class="category-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80&auto=format&fit=crop"
+                                alt="Rings Collection" loading="lazy" />
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-label">
+                            <span>Rings</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </a>
+                    <a href="shop.html?cat=earrings" class="category-card" id="cat-earrings">
+                        <div class="category-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600&q=80&auto=format&fit=crop"
+                                alt="Earrings Collection" loading="lazy" />
+                            <div class="category-overlay"></div>
+                        </div>
+                        <div class="category-label">
+                            <span>Earrings</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND MESSAGE -->
+        <section class="section brand-message" id="about">
+            <div class="container">
+                <div class="brand-message-inner">
+                    <div class="brand-message-text">
+                        <p class="section-eyebrow">Our Philosophy</p>
+                        <h2 class="brand-heading">Made For Every<br><em>Woman</em></h2>
+                        <p class="brand-body">Veloura is a curated jewelry destination for the modern woman. From
+                            delicate gold necklaces to bold silver bangles, sterling rings to pearl drop earrings —
+                            every piece is chosen to complement your unique style, not define it.</p>
+                        <p class="brand-body">We believe accessories should feel personal. That's why our collection
+                            spans metals, styles, and moods — so you always find the piece that feels unmistakably
+                            <em>you</em>. Crafted from responsibly sourced materials and built to last.
+                        </p>
+                        <div class="brand-values">
+                            <div class="brand-value-tag">✦ Gold &amp; Silver</div>
+                            <div class="brand-value-tag">✦ Sterling &amp; Vermeil</div>
+                            <div class="brand-value-tag">✦ Stainless &amp; Pearl</div>
+                        </div>
+                        <a href="shop.html" class="btn btn-outline">Explore the Collection</a>
+                    </div>
+                    <div class="brand-message-img">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80&auto=format&fit=crop"
+                            alt="Stylish woman wearing Veloura jewelry and accessories" loading="lazy" />
+                        <div class="brand-img-badge">
+                            <span class="badge-number">100+</span>
+                            <span class="badge-text">Unique Pieces</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USPs -->
+        <section class="section usps">
+            <div class="container">
+                <div class="usps-grid">
+                    <div class="usp-item">
+                        <div class="usp-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+                                stroke-width="1.2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h4 class="usp-title">Quality Guaranteed</h4>
+                        <p class="usp-desc">Every piece — gold, silver, or pearl — is tarnish-resistant and built to
+                            last.</p>
+                    </div>
+                    <div class="usp-item">
+                        <div class="usp-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+                                stroke-width="1.2">
+                                <rect x="1" y="3" width="15" height="13" rx="1" />
+                                <path d="M16 8h4l3 3v5h-7V8z" />
+                                <circle cx="5.5" cy="18.5" r="2.5" />
+                                <circle cx="18.5" cy="18.5" r="2.5" />
+                            </svg>
+                        </div>
+                        <h4 class="usp-title">Free Shipping</h4>
+                        <p class="usp-desc">Complimentary shipping on all orders over $75.</p>
+                    </div>
+                    <div class="usp-item">
+                        <div class="usp-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+                                stroke-width="1.2">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                        </div>
+                        <h4 class="usp-title">Ethically Made</h4>
+                        <p class="usp-desc">Responsibly sourced. Crafted with care and intention.</p>
+                    </div>
+                    <div class="usp-item">
+                        <div class="usp-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+                                stroke-width="1.2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                <polyline points="9 22 9 12 15 12 15 22" />
+                            </svg>
+                        </div>
+                        <h4 class="usp-title">Easy Returns</h4>
+                        <p class="usp-desc">30-day hassle-free returns for peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">What They Say</p>
+                    <h2 class="section-title">Loved By Women Everywhere</h2>
+                </div>
+                <div class="testimonials-slider" id="testimonialsSlider">
+                    <div class="testimonial-card active" data-index="0">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"The silver bracelet I ordered is absolutely stunning. It's
+                            delicate, elegant, and I get compliments every time I wear it. Veloura is my new favourite
+                            brand."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop&crop=face"
+                                alt="Sofia M." loading="lazy" />
+                            <div>
+                                <strong>Sofia M.</strong>
+                                <span>London, UK</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-index="1">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"I've bought three pieces now and the quality is incredible for the
+                            price. The packaging is beautiful too — feels like a true luxury experience."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop&crop=face"
+                                alt="Amara K." loading="lazy" />
+                            <div>
+                                <strong>Amara K.</strong>
+                                <span>New York, USA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-index="2">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"Finally a brand that understands minimalist jewelry. Every piece is
+                            so wearable and beautifully designed. Shipping was fast and the ring fits perfectly."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80&auto=format&fit=crop&crop=face"
+                                alt="Léa R." loading="lazy" />
+                            <div>
+                                <strong>Léa R.</strong>
+                                <span>Paris, France</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-dots" id="testimonialDots">
+                    <button class="dot active" data-dot="0" aria-label="Review 1"></button>
+                    <button class="dot" data-dot="1" aria-label="Review 2"></button>
+                    <button class="dot" data-dot="2" aria-label="Review 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM / LOOKBOOK -->
+        <section class="section lookbook">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">@veloura</p>
+                    <h2 class="section-title">Style Inspiration</h2>
+                </div>
+                <div class="lookbook-grid">
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80&auto=format&fit=crop"
+                            alt="Veloura look 1" loading="lazy" />
+                        <div class="lookbook-overlay">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#C9A227"
+                                    stroke-width="1.5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#C9A227" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&q=80&auto=format&fit=crop"
+                            alt="Veloura look 2" loading="lazy" />
+                        <div class="lookbook-overlay">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#C9A227"
+                                    stroke-width="1.5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#C9A227" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?w=500&q=80&auto=format&fit=crop"
+                            alt="Veloura look 3" loading="lazy" />
+                        <div class="lookbook-overlay">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#C9A227"
+                                    stroke-width="1.5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#C9A227" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="lookbook-item">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=80&auto=format&fit=crop"
+                            alt="Veloura look 4" loading="lazy" />
+                        <div class="lookbook-overlay">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#C9A227"
+                                    stroke-width="1.5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#C9A227" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMAIL SIGNUP -->
+        <section class="section email-signup">
+            <div class="container">
+                <div class="email-signup-inner">
+                    <p class="section-eyebrow">Join The Community</p>
+                    <h2 class="email-signup-title">New arrivals, exclusive offers,<br>and styling tips — delivered to
+                        you.</h2>
+                    <form class="email-form" id="emailForm">
+                        <input type="email" placeholder="Your email address" class="email-input" id="emailInput"
+                            required />
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    <p class="email-legal">No spam, ever. Unsubscribe anytime.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">VELOURA</a>
+                    <p class="footer-tagline">Timeless elegance, everyday luxury.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Pinterest">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.16 1.22-5.16s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .89-.57 2.24-.86 3.48-.24 1.04.51 1.89 1.53 1.89 1.83 0 3.24-1.93 3.24-4.72 0-2.47-1.77-4.19-4.31-4.19-2.93 0-4.65 2.2-4.65 4.47 0 .88.34 1.83.76 2.35a.3.3 0 0 1 .07.29c-.08.32-.25 1.04-.28 1.18-.04.19-.14.23-.31.14-1.25-.58-2.03-2.42-2.03-3.89 0-3.15 2.29-6.05 6.61-6.05 3.47 0 6.16 2.47 6.16 5.77 0 3.44-2.17 6.21-5.18 6.21-1.01 0-1.96-.53-2.29-1.14l-.62 2.33c-.22.86-.83 1.94-1.24 2.6.93.29 1.93.44 2.95.44 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.83 1.53V6.77a4.85 4.85 0 0 1-1.06-.08z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Shop</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">All Jewelry</a></li>
+                        <li><a href="shop.html?cat=necklaces">Necklaces</a></li>
+                        <li><a href="shop.html?cat=bracelets">Bracelets</a></li>
+                        <li><a href="shop.html?cat=rings">Rings</a></li>
+                        <li><a href="shop.html?cat=earrings">Earrings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Help</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Care Instructions</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="mailto:hello@veloura.com">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2026 Veloura. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="productPageTitle">Product — VELOURA</title>
+    <meta name="description" id="productPageDesc" content="Discover Veloura's minimal gold jewelry." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-left">
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="shop.html#collections" class="nav-link">Collections</a>
+            </div>
+            <a href="index.html" class="logo">VELOURA</a>
+            <div class="nav-right">
+                <a href="index.html#about" class="nav-link">About</a>
+                <button class="nav-icon-btn" id="searchBtn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </button>
+                <button class="nav-icon-btn" id="cartBtn" aria-label="Cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="shop.html" class="mobile-nav-link">Shop</a>
+            <a href="shop.html#collections" class="mobile-nav-link">Collections</a>
+            <a href="index.html#about" class="mobile-nav-link">About</a>
+        </nav>
+    </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- SEARCH MODAL -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-inner">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for pieces…"
+                autocomplete="off" />
+            <button class="search-close" id="searchClose">✕</button>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3 class="cart-drawer-title">Your Bag</h3>
+            <button class="cart-drawer-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-drawer-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <p>Your bag is empty</p>
+                <a href="shop.html" class="btn btn-outline btn-sm">Start Shopping</a>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+        </div>
+        <div class="cart-drawer-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <a href="#" class="btn btn-primary btn-full">Checkout</a>
+            <p class="cart-note">Free shipping on orders over $75</p>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <main>
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb-wrap">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>›</span>
+                    <a href="shop.html">Shop</a>
+                    <span>›</span>
+                    <span id="breadcrumbProduct">Product</span>
+                </nav>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAIL -->
+        <section class="product-detail section">
+            <div class="container">
+                <div class="product-detail-grid" id="productDetailGrid">
+                    <!-- Injected by JS -->
+                    <div class="product-detail-loading">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT TABS -->
+        <section class="product-tabs section" id="productTabsSection" style="display:none">
+            <div class="container">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="details">Details</button>
+                    <button class="tab-btn" data-tab="care">Care</button>
+                    <button class="tab-btn" data-tab="shipping">Shipping</button>
+                </div>
+                <div class="tab-content active" id="tab-details">
+                    <p id="tabDetailsContent"></p>
+                </div>
+                <div class="tab-content" id="tab-care">
+                    <p>To keep your Veloura piece looking its best:</p>
+                    <ul class="care-list">
+                        <li>Store in the pouch or box provided to prevent scratching</li>
+                        <li>Avoid contact with water, perfume, and lotions</li>
+                        <li>Remove before swimming, showering, or exercising</li>
+                        <li>Clean gently with a soft, dry cloth</li>
+                    </ul>
+                </div>
+                <div class="tab-content" id="tab-shipping">
+                    <ul class="care-list">
+                        <li><strong>Free shipping</strong> on orders over $75</li>
+                        <li>Standard shipping: 3–5 business days</li>
+                        <li>Express shipping: 1–2 business days</li>
+                        <li><strong>Free returns</strong> within 30 days</li>
+                        <li>International shipping available</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- RELATED PRODUCTS -->
+        <section class="section related-products" id="relatedSection" style="display:none">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-eyebrow">You May Also Like</p>
+                    <h2 class="section-title">Complete the Look</h2>
+                </div>
+                <div class="product-grid" id="relatedGrid">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">VELOURA</a>
+                    <p class="footer-tagline">Timeless elegance, everyday luxury.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Shop</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">All Jewelry</a></li>
+                        <li><a href="shop.html?cat=necklaces">Necklaces</a></li>
+                        <li><a href="shop.html?cat=bracelets">Bracelets</a></li>
+                        <li><a href="shop.html?cat=rings">Rings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Help</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="footer-links-title">Contact</h5>
+                    <ul class="footer-links">
+                        <li><a href="mailto:hello@veloura.com">hello@veloura.com</a></li>
+                        <li><a href="index.html#about">Our Story</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2026 Veloura. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="product.js"></script>
+</body>
+
+</html>

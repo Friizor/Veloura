@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders — VELOURA Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="dashboard.html" class="sidebar-logo">VELOURA</a>
+                <span class="sidebar-role">Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <span class="nav-section-label">Main</span>
+                <a href="dashboard.html" class="sidebar-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="products.html" class="sidebar-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                        <line x1="7" y1="7" x2="7.01" y2="7" />
+                    </svg>
+                    Products
+                    <span class="tab-count" id="sb-product-count">—</span>
+                </a>
+                <a href="orders.html" class="sidebar-link active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    Orders
+                    <span class="tab-count" id="sb-order-count">—</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="sidebar-link" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    View Store
+                </a>
+                <button class="sidebar-link logout" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <div class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="hamburger" id="hamburger"
+                        aria-label="Menu"><span></span><span></span><span></span></button>
+                    <span class="page-title">Orders</span>
+                </div>
+                <div class="header-right">
+                    <span id="orderCountLabel" style="font-size:13px;color:var(--text-secondary);"></span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="content-header">
+                    <div class="content-header-text">
+                        <h1>Order Management</h1>
+                        <p>View, filter, and manage customer orders and their statuses.</p>
+                    </div>
+                </div>
+
+                <!-- PANEL -->
+                <div class="panel">
+                    <!-- FILTER TABS -->
+                    <div class="filter-tabs" id="filterTabs">
+                        <button class="filter-tab active" data-tab="all">All <span class="tab-count"
+                                id="count-all">0</span></button>
+                        <button class="filter-tab" data-tab="pending">Pending <span class="tab-count"
+                                id="count-pending">0</span></button>
+                        <button class="filter-tab" data-tab="shipped">Shipped <span class="tab-count"
+                                id="count-shipped">0</span></button>
+                        <button class="filter-tab" data-tab="completed">Completed <span class="tab-count"
+                                id="count-completed">0</span></button>
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div style="padding:16px 24px;border-bottom:1px solid var(--border-light);">
+                        <div class="toolbar">
+                            <div class="search-wrap">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.35-4.35" />
+                                </svg>
+                                <input type="text" class="search-input" id="orderSearch"
+                                    placeholder="Search by Order ID, name, or email…" />
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="clearOrderSearch">Clear</button>
+                        </div>
+                    </div>
+
+                    <!-- ORDERS TABLE -->
+                    <div class="table-wrap">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th width="180">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersBody">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ORDER DETAIL MODAL -->
+    <div class="modal-overlay" id="orderDetailModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="detailOrderId">Order Details</div>
+                    <div id="detailOrderStatus" style="margin-top:6px;"></div>
+                </div>
+                <button class="modal-close" onclick="closeModal('orderDetailModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="orderDetailBody"></div>
+            <div class="modal-footer" id="orderDetailFooter"></div>
+        </div>
+    </div>
+
+    <!-- STATUS CHANGE MODAL -->
+    <div class="modal-overlay" id="statusModal">
+        <div class="modal" style="max-width:400px;">
+            <div class="modal-header">
+                <div class="modal-title" id="statusModalTitle">Change Status</div>
+                <button class="modal-close" onclick="closeModal('statusModal')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="statusModalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('statusModal')">Cancel</button>
+                <button class="btn btn-primary" id="statusConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal confirm-modal">
+            <div class="modal-body">
+                <div class="confirm-icon warning" id="confirmIconWrap">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </div>
+                <div class="confirm-title" id="confirmTitle">Confirm Action</div>
+                <div class="confirm-desc" id="confirmDesc">Are you sure?</div>
+            </div>
+            <div class="modal-footer" style="justify-content:center;gap:12px;">
+                <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+                <button class="btn btn-primary" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        requireAuth();
+        initSidebar();
+        initDropdowns();
+        bindConfirmModal();
+
+        let currentTab = 'all';
+        let currentSearch = '';
+
+        function updateSidebarCounts() {
+            document.getElementById('sb-product-count').textContent = getProducts().length;
+            document.getElementById('sb-order-count').textContent = getOrders().length;
+        }
+
+        function updateTabCounts() {
+            const orders = getOrders();
+            document.getElementById('count-all').textContent = orders.length;
+            document.getElementById('count-pending').textContent = orders.filter(o => o.status === 'pending').length;
+            document.getElementById('count-shipped').textContent = orders.filter(o => o.status === 'shipped').length;
+            document.getElementById('count-completed').textContent = orders.filter(o => o.status === 'completed').length;
+        }
+
+        function renderOrders() {
+            let list = getOrders();
+            // Tab filter
+            if (currentTab !== 'all') list = list.filter(o => o.status === currentTab);
+            // Search filter
+            if (currentSearch) {
+                const q = currentSearch.toLowerCase();
+                list = list.filter(o =>
+                    o.id.toLowerCase().includes(q) ||
+                    o.customer_name.toLowerCase().includes(q) ||
+                    o.customer_email.toLowerCase().includes(q)
+                );
+            }
+
+            document.getElementById('orderCountLabel').textContent = `${list.length} order${list.length !== 1 ? 's' : ''}`;
+
+            const tbody = document.getElementById('ordersBody');
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6"><div class="table-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p>No orders found.</p>
+      </div></td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(o => {
+                // Available transitions
+                const nextStatus = o.status === 'pending' ? 'shipped' : o.status === 'shipped' ? 'completed' : null;
+                const nextLabel = nextStatus ? `Mark as ${nextStatus.charAt(0).toUpperCase() + nextStatus.slice(1)}` : null;
+
+                const actionBtns = `
+        <button class="btn btn-outline btn-xs" onclick="openOrderDetail('${o.id}')">View</button>
+        ${nextStatus ? `<button class="btn btn-primary btn-xs" onclick="openStatusChange('${o.id}', '${nextStatus}')">${nextLabel}</button>` : ''}
+      `;
+
+                return `<tr>
+        <td><code style="font-size:12px;color:var(--text-secondary);">${o.id}</code></td>
+        <td>
+          <div style="font-weight:500;">${o.customer_name}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${o.customer_email}</div>
+        </td>
+        <td style="font-weight:600;">${fmtMoney(o.total_amount)}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td class="td-muted" style="white-space:nowrap;">${fmtDate(o.created_at)}</td>
+        <td style="white-space:nowrap;"><div class="action-group">${actionBtns}</div></td>
+      </tr>`;
+            }).join('');
+
+            updateTabCounts();
+            updateSidebarCounts();
+        }
+
+        // ---- FILTER TABS ----
+        document.getElementById('filterTabs').addEventListener('click', e => {
+            const tab = e.target.closest('[data-tab]');
+            if (!tab) return;
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentTab = tab.dataset.tab;
+            renderOrders();
+        });
+
+        // ---- SEARCH ----
+        document.getElementById('orderSearch').addEventListener('input', e => {
+            currentSearch = e.target.value.trim();
+            renderOrders();
+        });
+        document.getElementById('clearOrderSearch').addEventListener('click', () => {
+            document.getElementById('orderSearch').value = '';
+            currentSearch = '';
+            renderOrders();
+        });
+
+        // ---- ORDER DETAIL MODAL ----
+        function openOrderDetail(orderId) {
+            const order = getOrder(orderId);
+            if (!order) return;
+            const items = getItemsForOrder(orderId);
+            document.getElementById('detailOrderId').textContent = order.id;
+            document.getElementById('detailOrderStatus').innerHTML = statusBadge(order.status);
+
+            const steps = ['pending', 'shipped', 'completed'];
+            const ci = steps.indexOf(order.status);
+            const stepsHtml = `
+      <div class="status-steps" style="margin:0 0 24px;">
+        ${steps.map((s, i) => `
+          <div class="step ${i < ci ? 'done' : i === ci ? 'current' : ''}">
+            <div class="step-dot">${i <= ci ? '✓' : i + 1}</div>
+            <div class="step-label">${s.charAt(0).toUpperCase() + s.slice(1)}</div>
+          </div>`).join('')}
+      </div>`;
+
+            document.getElementById('orderDetailBody').innerHTML = `
+      ${stepsHtml}
+      <div class="order-info-grid">
+        <div class="info-group"><div class="info-label">Customer Name</div><div class="info-value">${order.customer_name}</div></div>
+        <div class="info-group"><div class="info-label">Email</div><div class="info-value">${order.customer_email}</div></div>
+        <div class="info-group"><div class="info-label">Phone</div><div class="info-value">${order.customer_phone}</div></div>
+        <div class="info-group"><div class="info-label">Order Date</div><div class="info-value">${fmtDateTime(order.created_at)}</div></div>
+        <div class="info-group" style="grid-column:1/-1;"><div class="info-label">Shipping Address</div><div class="info-value">${order.customer_address}</div></div>
+      </div>
+      <div class="order-items-table">
+        <table>
+          <thead><tr><th>Product</th><th>Unit Price</th><th>Qty</th><th style="text-align:right;">Line Total</th></tr></thead>
+          <tbody>
+            ${items.map(it => `<tr>
+              <td style="font-weight:500;">${it.product_name}</td>
+              <td>${fmtMoney(it.unit_price)}</td>
+              <td>${it.quantity}</td>
+              <td style="text-align:right;font-weight:600;">${fmtMoney(it.line_total)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="order-totals">
+        <div class="total-row"><span class="total-label">Subtotal</span><span>${fmtMoney(order.total_amount)}</span></div>
+        <div class="total-row"><span class="total-label">Shipping</span><span style="color:var(--success);">Free</span></div>
+        <div class="total-row final"><span>Total</span><span>${fmtMoney(order.total_amount)}</span></div>
+      </div>
+    `;
+
+            // Footer action buttons
+            const nextStatus = order.status === 'pending' ? 'shipped' : order.status === 'shipped' ? 'completed' : null;
+            const footerHtml = nextStatus
+                ? `<button class="btn btn-outline" onclick="closeModal('orderDetailModal')">Close</button>
+         <button class="btn btn-primary" onclick="closeModal('orderDetailModal');openStatusChange('${order.id}','${nextStatus}')">
+           Mark as ${nextStatus.charAt(0).toUpperCase() + nextStatus.slice(1)}
+         </button>`
+                : `<button class="btn btn-outline" onclick="closeModal('orderDetailModal')">Close</button>`;
+            document.getElementById('orderDetailFooter').innerHTML = footerHtml;
+
+            openModal('orderDetailModal');
+        }
+
+        // ---- STATUS CHANGE ----
+        let _pendingStatusChange = null;
+
+        function openStatusChange(orderId, newStatus) {
+            const order = getOrder(orderId);
+            if (!order) return;
+            const oldLabel = order.status.charAt(0).toUpperCase() + order.status.slice(1);
+            const newLabel = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+            document.getElementById('statusModalTitle').textContent = `Change Order Status`;
+            document.getElementById('statusModalBody').innerHTML = `
+      <div style="text-align:center;padding:8px 0 16px;">
+        <div style="margin-bottom:12px;">
+          ${statusBadge(order.status)}
+          <span style="margin:0 10px;color:var(--text-muted);">→</span>
+          ${statusBadge(newStatus)}
+        </div>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">
+          Move order <strong>${order.id}</strong> from <strong>${oldLabel}</strong> to <strong>${newLabel}</strong>?
+          ${newStatus === 'completed' ? '<br><span style="color:var(--success);font-size:12px;">This order will count towards total revenue.</span>' : ''}
+        </p>
+      </div>
+    `;
+            _pendingStatusChange = { orderId, newStatus };
+            openModal('statusModal');
+        }
+
+        document.getElementById('statusConfirmBtn').addEventListener('click', () => {
+            if (!_pendingStatusChange) return;
+            const { orderId, newStatus } = _pendingStatusChange;
+            updateOrderStatus(orderId, newStatus);
+            _pendingStatusChange = null;
+            closeModal('statusModal');
+            showToast(`Order ${orderId} marked as ${newStatus}.`, 'success');
+            renderOrders();
+        });
+
+        // ---- CLOSE MODALS ON BACKDROP ----
+        ['orderDetailModal', 'statusModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', e => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', adminLogout);
+
+        // ---- INIT ----
+        renderOrders();
+    </script>
+</body>
+
+</html>

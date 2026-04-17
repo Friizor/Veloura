@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — VELOURA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            font-family: var(--font);
+            background: #0a0a0a;
+        }
+
+        /* ---- SPLIT LAYOUT ---- */
+        .login-split {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* ---- LEFT PANEL ---- */
+        .login-left {
+            flex: 1;
+            position: relative;
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 52px 56px;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        /* Background image with dark overlay */
+        .login-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=80&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.18;
+        }
+
+        /* Gradient fade over image */
+        .login-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg,
+                    rgba(13, 13, 13, 0.6) 0%,
+                    rgba(13, 13, 13, 0.3) 50%,
+                    rgba(13, 13, 13, 0.8) 100%);
+        }
+
+        .login-left-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .panel-logo {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 0.42em;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .panel-headline {
+            margin-top: auto;
+            padding-top: 80px;
+        }
+
+        .panel-headline h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.4rem, 4vw, 3.5rem);
+            font-weight: 300;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .panel-headline h2 em {
+            font-style: italic;
+            color: #C9A227;
+        }
+
+        .panel-headline p {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            max-width: 340px;
+        }
+
+        /* Gold accent bar */
+        .panel-accent {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 48px;
+        }
+
+        .accent-line {
+            width: 40px;
+            height: 1px;
+            background: #C9A227;
+            opacity: 0.7;
+        }
+
+        .accent-text {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Decorative dots */
+        .panel-dots {
+            position: absolute;
+            bottom: 48px;
+            right: 48px;
+            display: grid;
+            grid-template-columns: repeat(5, 6px);
+            grid-template-rows: repeat(5, 6px);
+            gap: 7px;
+            opacity: 0.12;
+        }
+
+        .panel-dots span {
+            display: block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        /* ---- RIGHT PANEL ---- */
+        .login-right {
+            width: 440px;
+            flex-shrink: 0;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 52px;
+        }
+
+        .login-form-wrap {
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .form-brand {
+            margin-bottom: 40px;
+        }
+
+        .form-brand-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 6px;
+        }
+
+        .form-brand-sub {
+            font-size: 13px;
+            color: #6B7280;
+        }
+
+        .login-error {
+            background: #FEF2F2;
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #DC2626;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #111;
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: #111;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: var(--font);
+        }
+
+        .form-control:focus {
+            border-color: #C9A227;
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #9CA3AF;
+        }
+
+        .login-btn-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .login-btn {
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 52px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font);
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            min-width: 160px;
+        }
+
+        .login-btn:hover {
+            background: #C9A227;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-footer {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #F3F4F6;
+            text-align: center;
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        .form-footer a {
+            color: #C9A227;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---- MOBILE ---- */
+        @media (max-width: 768px) {
+            .login-split {
+                flex-direction: column;
+            }
+
+            .login-left {
+                min-height: 220px;
+                padding: 36px 32px 40px;
+                flex: none;
+            }
+
+            .panel-headline h2 {
+                font-size: 2rem;
+            }
+
+            .panel-headline {
+                padding-top: 32px;
+            }
+
+            .panel-dots {
+                display: none;
+            }
+
+            .login-right {
+                width: 100%;
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-split">
+
+        <!-- LEFT: Brand Panel -->
+        <div class="login-left">
+            <div class="login-left-content">
+                <!-- Logo top-left -->
+                <div class="panel-logo">VELOURA</div>
+
+                <!-- Headline bottom-left -->
+                <div class="panel-headline">
+                    <h2>Manage your<br>store with <em>ease.</em></h2>
+                    <p>Full control over your products, orders, and revenue — all in one clean dashboard.</p>
+                    <div class="panel-accent">
+                        <span class="accent-line"></span>
+                        <span class="accent-text">Admin Portal</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative dots -->
+            <div class="panel-dots">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- RIGHT: Login Form -->
+        <div class="login-right">
+            <div class="login-form-wrap">
+                <div class="form-brand">
+                    <div class="form-brand-title">Welcome back</div>
+                    <div class="form-brand-sub">Sign in to your admin account to continue.</div>
+                </div>
+
+                <div id="loginError" class="login-error">
+                    <strong>Invalid credentials.</strong> Please check your details and try again.
+                </div>
+
+                <form id="loginForm" autocomplete="off" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="loginUser">Username</label>
+                        <input type="text" id="loginUser" class="form-control" placeholder="Enter username"
+                            autocomplete="username" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="loginPass">Password</label>
+                        <input type="password" id="loginPass" class="form-control" placeholder="••••••••"
+                            autocomplete="current-password" />
+                    </div>
+                    <div class="login-btn-wrap">
+                        <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <a href="../index.html">← Back to Store</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin-data.js"></script>
+    <script>
+        if (isAdminLoggedIn()) window.location.href = 'dashboard.html';
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value;
+            const btn = document.getElementById('loginBtn');
+            const err = document.getElementById('loginError');
+
+            btn.textContent = 'Signing in…';
+            btn.disabled = true;
+            err.classList.remove('show');
+
+            setTimeout(() => {
+                if (adminLogin(u, p)) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    err.classList.add('show');
+                    btn.textContent = 'Sign In';
+                    btn.disabled = false;
+                    document.getElementById('loginPass').value = '';
+                }
+            }, 600);
+        });
+
+        ['loginUser', 'loginPass'].forEach(id => {
+            document.getElementById(id).addEventListener('keydown', e => {
+                if (e.key === 'Enter') document.getElementById('loginForm').requestSubmit();
+            });
+        });
+    </script>
+</body>
+
+</html>
